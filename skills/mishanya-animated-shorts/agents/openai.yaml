@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mishanya Animated Shorts"
+  short_description: "Рисованные герои в 3D-мире от сценария до MP4"
+  default_prompt: "Используй $mishanya-animated-shorts для создания оригинального вертикального мультфильма."

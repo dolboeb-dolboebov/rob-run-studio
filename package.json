@@ -1,0 +1,28 @@
+{
+  "name": "rob-run-studio",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "test": "node scripts/studio.mjs check",
+    "new": "node scripts/studio.mjs new",
+    "preview": "node scripts/studio.mjs preview",
+    "render": "node scripts/studio.mjs render",
+    "verify": "node scripts/studio.mjs verify"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@ffprobe-installer/win32-x64": "5.1.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "fps": 60,
+  "frames": 900,
+  "shots": [
+    {
+      "id": "s0",
+      "start": 0,
+      "end": 90,
+      "action": "Зацепка",
+      "camera": "Крупный",
+      "voice": "",
+      "sfx": ""
+    },
+    {
+      "id": "s1",
+      "start": 90,
+      "end": 300,
+      "action": "Действие",
+      "camera": "Общий",
+      "voice": "",
+      "sfx": ""
+    },
+    {
+      "id": "s2",
+      "start": 300,
+      "end": 540,
+      "action": "Осложнение",
+      "camera": "Средний",
+      "voice": "",
+      "sfx": ""
+    },
+    {
+      "id": "s3",
+      "start": 540,
+      "end": 780,
+      "action": "Развязка",
+      "camera": "Крупный",
+      "voice": "",
+      "sfx": ""
+    },
+    {
+      "id": "s4",
+      "start": 780,
+      "end": 900,
+      "action": "Реакция",
+      "camera": "Ответный",
+      "voice": "",
+      "sfx": ""
+    }
+  ]
+}
