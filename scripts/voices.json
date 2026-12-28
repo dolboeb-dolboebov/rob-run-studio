@@ -1,0 +1,12 @@
+{
+  "01": {
+    "file": "episode15/qvoice13.wav",
+    "text": "Двадцать энкодеров?! За банку пива?!",
+    "sha256": "a8d2b0a535c5d3b9c09ff853c3e49b866fc87000c8e9cfa68011c58f988fbb42"
+  },
+  "02": {
+    "file": "episode15/qvoice1.wav",
+    "text": "Бля… Оно ещё и тёплое.",
+    "sha256": "a5ba6f163a3d9af65f5a5215c084ab3708f4d2ee6f522ae6855743fd1764fb3d"
+  }
+}
