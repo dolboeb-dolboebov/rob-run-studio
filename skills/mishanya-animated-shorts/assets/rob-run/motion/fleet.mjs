@@ -49,16 +49,16 @@ function prepare(img,id){
  for(let j=0;j<n;j++){const i=queue[j];enter(i-w);enter(i+w);if(i%w)enter(i-1);if(i%w<w-1)enter(i+1)}
  // Enclosed paper underneath high chassis and between wing supports.
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
- const i=y*w+x,k=i*4,px=l+x/s,py=top+y/s
+ const i=y*w+x,k=i*4,px=l+x/s,py=t+y/s
  const below=py>rear[1]+(front[1]-rear[1])*(px-rear[0])/(front[0]-rear[0])+.45*rear[4]
  const gap=id<=3&&py<64&&px<rear[0]+101
  if(id>=6&&id<=11){
  const axle=rear[1]+(front[1]-rear[1])*(px-rear[0])/(front[0]-rear[0])
- const open=(px>rear[0]+rear[4]*.83&&px<front[0]-front[4]*.76&&py>axle-.06*rear[4])||
- (px>front[0]+front[4]*1.07&&py>front[1]+front[4]*.18)
- if(open&&Math.min(a[k],a[k+1],a[k+2])>181)a[k+3]=0
+ const open=(px>rear[0]+rear[4]*.83&&px<front[0]-front[4]*.76&&py>axle-.09*rear[4])||
+ (px>front[0]+front[4]*.94&&py>front[1]+front[4]*.08)
+ if(open)a[k+3]*=clamp((178-Math.min(a[k],a[k+1],a[k+2]))/85)
  }
- if((below||gap)&&Math.min(a[k],a[k+1],a[k+2])>218&&Math.max(a[k],a[k+1],a[k+2])-Math.min(a[k],a[k+1],a[k+2])<38)a[k+3]=0
+ if((gap||below&&id>=6&&id<=11&&px>rear[0]+rear[4]&&px<front[0]-front[4])&&Math.min(a[k],a[k+1],a[k+2])>218&&Math.max(a[k],a[k+1],a[k+2])-Math.min(a[k],a[k+1],a[k+2])<38)a[k+3]=0
  if(x>0&&x<w-1&&y>0&&y<h-1&&[i-w,i+w,i-1,i+1].some(j=>seen[j]&&a[j*4+3]<25)){
  const v=clamp((200-Math.min(a[k],a[k+1],a[k+2]))/155)
  for(let j=0;j<3;j++)a[k+j]*=v

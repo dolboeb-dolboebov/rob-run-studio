@@ -41,3 +41,24 @@ for(const [key,pair] of Object.entries(brakes))for(const [i,brake] of pair.entri
 }
 assert.equal(tested,8)
 console.log('OK: 19 variants, 38 hubs, 8 independent calipers, forward/reverse, coasting and hard braking')
+
+// A light island surrounded by dark body pixels must be transparent below
+// the van but preserved inside the door. Run without browser globals.
+const {paintCar}=await import('../assets/rob-run/motion/fleet.mjs')
+const sample=(x,y)=>4*((y-47)*306+(x-11))
+const points=[sample(107,201),sample(100,125)]
+const pixels=new Uint8ClampedArray(306*192*4)
+for(let i=3;i<pixels.length;i+=4)pixels[i]=255
+for(const i of points)pixels.set([255,248,237,255],i)
+let mask
+const context=new Proxy({
+ getImageData(){return {data:pixels}},
+ putImageData(d){mask=d.data}
+},{get(o,k){return o[k]??(()=>{})}})
+globalThis.document={createElement(){return {getContext:()=>context}}}
+try{
+ paintCar(context,{naturalWidth:960},9,0,{surface:'off'})
+ assert.equal(mask[points[0]+3],0)
+ assert.equal(mask[points[1]+3],255)
+}finally{delete globalThis.document}
+console.log('OK: enclosed paper removed, body highlight retained')
